@@ -1,12 +1,12 @@
-import io.gitlab.arturbosch.detekt.Detekt
-import io.gitlab.arturbosch.detekt.DetektCreateBaselineTask
+import dev.detekt.gradle.Detekt
+import dev.detekt.gradle.DetektCreateBaselineTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     kotlin("jvm")
-    id("io.gitlab.arturbosch.detekt")
+    id("dev.detekt")
 }
 
 java {
@@ -61,8 +61,9 @@ tasks.withType<Test>().configureEach {
 
 // Static analysis. Each module keeps its own detekt-baseline.xml so newly
 // introduced issues fail the build while pre-existing ones stay grandfathered.
-// Detekt 1.23.8 embeds the Kotlin 2.0.21 compiler; for newer Kotlin source the
-// non-type-resolution rules still work cleanly.
+// Detekt 2.0 analyses through the Kotlin Analysis API of the same Kotlin release
+// the project compiles with, so it reads every construct the compiler accepts.
+// Detekt 1.x is not an option: its Gradle plugin calls APIs Gradle 10 removes.
 detekt {
     buildUponDefaultConfig = true
     allRules = false
@@ -75,17 +76,14 @@ detekt {
 tasks.withType<Detekt>().configureEach {
     reports {
         html.required.set(true)
-        xml.required.set(true)
+        checkstyle.required.set(true)
         sarif.required.set(true)
-        md.required.set(false)
-        txt.required.set(false)
+        markdown.required.set(false)
     }
-    // Detekt's Kotlin compiler embeddable lags the project Kotlin version; the
-    // mismatch is harmless for non-type-resolution rules but produces a noisy
-    // warning otherwise.
-    jvmTarget = "11"
+    // Type-resolution tasks analyse against the same JVM release the compiler targets.
+    jvmTarget.set("11")
 }
 
 tasks.withType<DetektCreateBaselineTask>().configureEach {
-    jvmTarget = "11"
+    jvmTarget.set("11")
 }

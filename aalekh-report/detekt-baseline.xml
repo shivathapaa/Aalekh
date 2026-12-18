@@ -1,23 +1,43 @@
-<?xml version="1.0" ?>
+<?xml version='1.0' encoding='UTF-8'?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>LongMethod:HtmlReportGenerator.kt$HtmlReportGenerator$private fun buildSummaryJson( summary: GraphSummary, violations: List&lt;Violation&gt;, graph: ModuleDependencyGraph, trendJson: String, teamOwners: Map&lt;String, List&lt;String&gt;&gt;, ): String</ID>
-    <ID>LongParameterList:HtmlReportGenerator.kt$HtmlReportGenerator$( projectName: String, graph: ModuleDependencyGraph, summary: GraphSummary, violations: List&lt;Violation&gt; = emptyList(), trendJson: String = "[]", teamOwners: Map&lt;String, List&lt;String&gt;&gt; = emptyMap(), )</ID>
-    <ID>MaxLineLength:CsvMetricsExporter.kt$CsvMetricsExporter$sb.appendLine("timestamp,module,type,fanIn,fanOut,instability,transitiveDepCount,healthScore,isGodModule,isOnCriticalPath,hasCycle")</ID>
-    <ID>MaxLineLength:CsvMetricsExporterTest.kt$CsvMetricsExporterTest$"timestamp,module,type,fanIn,fanOut,instability,transitiveDepCount,healthScore,isGodModule,isOnCriticalPath,hasCycle"</ID>
-    <ID>MaxLineLength:JUnitXmlWriter.kt$JUnitXmlWriter$appendLine(""" &lt;failure message="${xmlEscape(violation.message)}" type="${violation.severity}"&gt;""")</ID>
-    <ID>MaxLineLength:JUnitXmlWriter.kt$JUnitXmlWriter$appendLine(""" &lt;testcase name="${xmlEscape(violation.ruleId)}" classname="${xmlEscape(violation.source)}"&gt;""")</ID>
-    <ID>MaxLineLength:JUnitXmlWriter.kt$JUnitXmlWriter$appendLine("""&lt;testsuites name="Aalekh Architecture Check" tests="$total" failures="$failures" errors="0" timestamp="$timestamp"&gt;""")</ID>
-    <ID>NewLineAtEndOfFile:CsvMetricsExporter.kt$com.aalekh.aalekh.report.CsvMetricsExporter.kt</ID>
-    <ID>NewLineAtEndOfFile:CsvMetricsExporterTest.kt$com.aalekh.aalekh.report.CsvMetricsExporterTest.kt</ID>
-    <ID>NewLineAtEndOfFile:HtmlReportGenerator.kt$com.aalekh.aalekh.report.html.HtmlReportGenerator.kt</ID>
-    <ID>NewLineAtEndOfFile:HtmlReportGeneratorTest.kt$com.aalekh.aalekh.report.HtmlReportGeneratorTest.kt</ID>
-    <ID>NewLineAtEndOfFile:JUnitXmlWriter.kt$com.aalekh.aalekh.report.junit.JUnitXmlWriter.kt</ID>
-    <ID>NewLineAtEndOfFile:JsonReporter.kt$com.aalekh.aalekh.report.json.JsonReporter.kt</ID>
-    <ID>NewLineAtEndOfFile:JsonReporterTest.kt$com.aalekh.aalekh.report.JsonReporterTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ReportCoordinator.kt$com.aalekh.aalekh.report.ReportCoordinator.kt</ID>
-    <ID>NewLineAtEndOfFile:SarifReporter.kt$com.aalekh.aalekh.report.sarif.SarifReporter.kt</ID>
-    <ID>NewLineAtEndOfFile:SarifReporterTest.kt$com.aalekh.aalekh.report.sarif.SarifReporterTest.kt</ID>
+    <ID>MaxLineLength:CsvMetricsExporter.kt:CsvMetricsExporter$sb.appendLine("timestamp,module,type,fanIn,fanOut,instability,transitiveDepCount,healthScore,isGodModule,isOnCriticalPath,hasCycle")</ID>
+    <ID>MaxLineLength:CsvMetricsExporterTest.kt:CsvMetricsExporterTest$"timestamp,module,type,fanIn,fanOut,instability,transitiveDepCount,healthScore,isGodModule,isOnCriticalPath,hasCycle"</ID>
+    <ID>MaxLineLength:JUnitXmlWriter.kt:JUnitXmlWriter$appendLine(""" &lt;failure message="${xmlEscape(violation.message)}" type="${violation.severity}">""")</ID>
+    <ID>MaxLineLength:JUnitXmlWriter.kt:JUnitXmlWriter$appendLine(""" &lt;testcase name="${xmlEscape(violation.ruleId)}" classname="${xmlEscape(violation.source)}">""")</ID>
+    <ID>MaxLineLength:JUnitXmlWriter.kt:JUnitXmlWriter$appendLine("""&lt;testsuites name="Aalekh Architecture Check" tests="$total" failures="$failures" errors="0" timestamp="$timestamp">""")</ID>
+    <ID>NewLineAtEndOfFile:CsvMetricsExporter.kt:com.aalekh.aalekh.report.CsvMetricsExporter.kt</ID>
+    <ID>NewLineAtEndOfFile:CsvMetricsExporterTest.kt:com.aalekh.aalekh.report.CsvMetricsExporterTest.kt</ID>
+    <ID>NewLineAtEndOfFile:HtmlReportGenerator.kt:com.aalekh.aalekh.report.html.HtmlReportGenerator.kt</ID>
+    <ID>NewLineAtEndOfFile:HtmlReportGeneratorTest.kt:com.aalekh.aalekh.report.HtmlReportGeneratorTest.kt</ID>
+    <ID>NewLineAtEndOfFile:JUnitXmlWriter.kt:com.aalekh.aalekh.report.junit.JUnitXmlWriter.kt</ID>
+    <ID>NewLineAtEndOfFile:JsonReporter.kt:com.aalekh.aalekh.report.json.JsonReporter.kt</ID>
+    <ID>NewLineAtEndOfFile:JsonReporterTest.kt:com.aalekh.aalekh.report.JsonReporterTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ReportCoordinator.kt:com.aalekh.aalekh.report.ReportCoordinator.kt</ID>
+    <ID>NewLineAtEndOfFile:SarifReporter.kt:com.aalekh.aalekh.report.sarif.SarifReporter.kt</ID>
+    <ID>NewLineAtEndOfFile:SarifReporterTest.kt:com.aalekh.aalekh.report.sarif.SarifReporterTest.kt</ID>
+    <ID>StringShouldBeRawString:CodeClimateReporterTest.kt:CodeClimateReporterTest$"\"check_name\": \"layer-dependency\""</ID>
+    <ID>StringShouldBeRawString:CodeClimateReporterTest.kt:CodeClimateReporterTest$"\"fingerprint\": \"([0-9a-f]+)\""</ID>
+    <ID>StringShouldBeRawString:CodeClimateReporterTest.kt:CodeClimateReporterTest$"\"path\": \"a/build.gradle.kts\""</ID>
+    <ID>StringShouldBeRawString:CodeClimateReporterTest.kt:CodeClimateReporterTest$"\"severity\": \"critical\""</ID>
+    <ID>StringShouldBeRawString:CodeClimateReporterTest.kt:CodeClimateReporterTest$"\"severity\": \"info\""</ID>
+    <ID>StringShouldBeRawString:CodeClimateReporterTest.kt:CodeClimateReporterTest$"\"severity\": \"minor\""</ID>
+    <ID>StringShouldBeRawString:CustomMetricReportGeneratorTest.kt:CustomMetricReportGeneratorTest$"\"providerId\": \"count\""</ID>
+    <ID>StringShouldBeRawString:DotGraphGeneratorTest.kt:DotGraphGeneratorTest$"\":app\" -> \":core\" [style=dashed];"</ID>
+    <ID>StringShouldBeRawString:DotGraphGeneratorTest.kt:DotGraphGeneratorTest$"\":app\" -> \":core\";"</ID>
+    <ID>StringShouldBeRawString:HtmlReportGenerator.kt:HtmlReportGenerator$"$missingMessage\n" + "Expected resource path: $path\n" + "Classloader: ${HtmlReportGenerator::class.java.classLoader}\n" + "Please file an issue at https://github.com/shivathapaa/aalekh/issues"</ID>
+    <ID>StringShouldBeRawString:HtmlReportGenerator.kt:HtmlReportGenerator$"\"$key\":{\"reason\":$reasonValue,\"adrUrl\":$adrUrlValue}"</ID>
+    <ID>StringShouldBeRawString:HtmlReportGenerator.kt:HtmlReportGenerator$"{\"a\":\"${escapeJson(c.moduleA)}\",\"b\":\"${escapeJson(c.moduleB)}\"," + "\"shared\":${c.sharedCommits},\"degree\":${c.degree}}"</ID>
+    <ID>StringShouldBeRawString:HtmlReportGenerator.kt:HtmlReportGenerator$"{\"id\":\"${escapeJson(d.id)}\",\"name\":\"${escapeJson(d.name)}\"," + "\"unit\":\"${escapeJson(d.unit)}\",\"formula\":\"${escapeJson(d.formula)}\"," + "\"question\":\"${escapeJson(d.question)}\"," + "\"interpretation\":\"${escapeJson(d.interpretation)}\"," + "\"action\":\"${escapeJson(d.action)}\"}"</ID>
+    <ID>StringShouldBeRawString:HtmlReportGenerator.kt:HtmlReportGenerator$"{\"label\":\"${escapeJson(c.label)}\",\"penalty\":${c.penalty}," + "\"max\":${c.maxPenalty},\"detail\":\"${escapeJson(c.detail)}\"}"</ID>
+    <ID>StringShouldBeRawString:HtmlReportGenerator.kt:HtmlReportGenerator$"{\"name\":\"${escapeJson(layer.name)}\",\"patterns\":[$patterns]," + "\"allowed\":[$allowed],\"restricted\":${layer.hasRestriction}}"</ID>
+    <ID>StringShouldBeRawString:HtmlReportGenerator.kt:HtmlReportGenerator$"{\"path\":\"${escapeJson(m.path)}\",\"i\":${m.instability},\"a\":${m.abstractness}," + "\"d\":${m.distance},\"zone\":\"${m.zone.name}\"}"</ID>
+    <ID>StringShouldBeRawString:HtmlReportGeneratorTest.kt:HtmlReportGeneratorTest$"\"churn\":{\":app\":12"</ID>
+    <ID>StringShouldBeRawString:HtmlReportGeneratorTest.kt:HtmlReportGeneratorTest$"\"hiddenCoupling\":[{\"a\":\":a\",\"b\":\":b\""</ID>
+    <ID>StringShouldBeRawString:HtmlReportGeneratorTest.kt:HtmlReportGeneratorTest$"\"mainSequence\":[{\"path\":\":app\""</ID>
+    <ID>StringShouldBeRawString:HtmlReportGeneratorTest.kt:HtmlReportGeneratorTest$"\"rules\":[{\"id\":\"layer-dependency\""</ID>
+    <ID>StringShouldBeRawString:HtmlReportGeneratorTest.kt:HtmlReportGeneratorTest$"\"severity\":\"ERROR\""</ID>
+    <ID>StringShouldBeRawString:SarifReporter.kt:SarifReporter$"\"${s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n")}\""</ID>
   </CurrentIssues>
 </SmellBaseline>
