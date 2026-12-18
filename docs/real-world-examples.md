@@ -37,7 +37,7 @@ pluginManagement {
 }
 
 plugins {
-    id("io.github.shivathapaa.aalekh") version "0.7.0"
+    id("io.github.shivathapaa.aalekh") version "0.8.0"
 }
 ```
 

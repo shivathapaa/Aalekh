@@ -75,7 +75,7 @@ The exact `aalekh { }` configuration behind each report is documented in
 
 ```kotlin
 plugins {
-    id("io.github.shivathapaa.aalekh") version "0.7.0"
+    id("io.github.shivathapaa.aalekh") version "0.8.0"
 }
 ```
 
@@ -97,7 +97,7 @@ across configuration cache entries, preventing cache misses on subsequent runs.
 ```kotlin
 // settings.gradle.kts
 plugins {
-    id("io.github.shivathapaa.aalekh") version "0.7.0"
+    id("io.github.shivathapaa.aalekh") version "0.8.0"
 }
 ```
 
@@ -116,7 +116,7 @@ time. To migrate: move the plugin declaration to `settings.gradle.kts` and remov
 ```kotlin
 // build.gradle.kts (root project only) - deprecated, migrate to settings plugin
 plugins {
-    id("io.github.shivathapaa.aalekh.project") version "0.7.0"
+    id("io.github.shivathapaa.aalekh.project") version "0.8.0"
 }
 ```
 
@@ -192,7 +192,7 @@ per-source-set rules, `forbid { }` predicates, quality gates, baselines, and cus
 
 | Aalekh        | Gradle | Kotlin | AGP  | JDK        |
 |---------------|--------|--------|------|------------|
-| 0.1.x - 0.7.x | 9.0+   | 2.3+   | 9.1+ | 11, 17, 21 |
+| 0.1.x - 0.8.x | 9.0+   | 2.3+   | 9.1+ | 11, 17, 21 |
 
 Aalekh requires the **settings plugin** (`settings.gradle.kts`) on Gradle 9.x because configuration
 cache is enabled by default and the project plugin cannot safely capture inter-project state across

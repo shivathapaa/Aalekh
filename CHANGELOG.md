@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-19
+
 ### Added
 - **API reference (KDoc via Dokka).** `./gradlew dokkaGenerate` builds a combined, fully offline API
   reference for all four modules into `build/dokka/html`. Public declarations only, with GitHub source
@@ -14,6 +16,43 @@ All notable changes to this project are documented here. Format based on
   this generated documentation instead of an empty placeholder. A `pages.yml` workflow publishes the
   site to GitHub Pages from `main` at
   [shivathapaa.github.io/Aalekh/api](https://shivathapaa.github.io/Aalekh/api/).
+
+### Changed
+- **The published jars target the oldest supported Gradle, not the newest Kotlin.** Aalekh now
+  builds with Kotlin 2.5.0 but compiles its published code with Kotlin language version 2.3 and API
+  version 2.2, and declares `kotlin-stdlib` 2.2.0. Built with Kotlin 2.5.0 defaults, the jars would
+  carry Kotlin metadata 2.5.0, which Gradle 9.4 to 9.6 report on every build that applies the plugin
+  ("Using incompatible Kotlin dependencies in scripts", scheduled to become an error in Gradle 10) -
+  failing any build run with `--warning-mode=fail`. A Gradle plugin also runs on the standard library
+  its Gradle embeds (2.2.0 in Gradle 9.0), so API version 2.2 keeps Aalekh off anything newer. A new
+  CI job applies the plugin to a consumer on Gradle 9.0.0 and 9.4.0 with `--warning-mode=fail`, so
+  the Gradle 9.0+ entry in the compatibility table is now tested rather than assumed.
+- Dependency updates: kotlinx-serialization 1.13.0 (Aalekh's one runtime dependency besides the
+  Kotlin standard library), Kotest 6.2.7, JUnit 5.14.5, Dokka 2.3.1, and Gradle Plugin Publish 2.2.1.
+  Aalekh itself builds with Gradle 9.9.4.
+
+### Security
+- The build toolchain is past CVE-2026-53914 (unsafe deserialization in Kotlin build-cache metadata,
+  fixed in Kotlin 2.4.20). The vulnerability is in the Kotlin build tooling, not in anything Aalekh
+  ships.
+
+### Fixed
+- **KDoc links resolve.** Dokka reported five links it could not resolve, in the KDoc of
+  `ModuleNode.healthScore`, `GraphAnalyzer.topologicalOrder`, `GraphFilter`, and the rule engine's
+  rule summary. Each now links to the declaration it meant, or names the type in code where that type
+  lives in a module the docs cannot link to.
+
+### Tooling
+- The build scripts no longer use Kotlin DSL delegated properties (`by extra`, `by rootProject.extra`,
+  `by tasks.registering`), deprecated in Gradle 9.6 for removal in Gradle 10. The Gradle wrapper now
+  pins the distribution checksum.
+- **Detekt 2.0.0-alpha.8 replaces Detekt 1.23.8** (plugin id `dev.detekt`). Detekt 1.x's Gradle plugin
+  calls `ReportingExtension.file` and `Configuration.setVisible`, which Gradle removes in versions 10
+  and 11, and it analyses with a Kotlin 2.0 compiler; 2.0 analyses with the Kotlin Analysis API of the
+  same release Aalekh compiles with. Aalekh's build now reports no Gradle deprecations. Detekt 2.0
+  keys baselines differently, so each module's `detekt-baseline.xml` is regenerated: the existing
+  findings re-keyed, plus 23 `StringShouldBeRawString` findings from a rule 2.0 enables by default.
+  The XML report is now the `checkstyle` report.
 
 ## [0.7.0] - 2026-09-02
 
@@ -496,7 +535,9 @@ All notable changes to this project are documented here. Format based on
 - Initial public preview: `aalekhExtract`, `aalekhReport`, `aalekhCheck` tasks;
   basic interactive HTML graph; cycle detection.
 
-[Unreleased]: https://github.com/shivathapaa/aalekh/compare/0.6.1...HEAD
+[Unreleased]: https://github.com/shivathapaa/aalekh/compare/0.8.0...HEAD
+[0.8.0]: https://github.com/shivathapaa/aalekh/compare/0.7.0...0.8.0
+[0.7.0]: https://github.com/shivathapaa/aalekh/compare/0.6.1...0.7.0
 [0.6.1]: https://github.com/shivathapaa/aalekh/compare/0.6.0...0.6.1
 [0.6.0]: https://github.com/shivathapaa/aalekh/compare/0.5.1...0.6.0
 [0.5.1]: https://github.com/shivathapaa/aalekh/compare/0.5.0...0.5.1
