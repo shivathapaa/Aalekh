@@ -384,7 +384,7 @@ public object DocsGenerator {
                     .thenBy { it.key })
                 .forEach { (id, uses) ->
                     val versions = uses.mapNotNull { (plugin, _) ->
-                        (plugin as com.aalekh.aalekh.model.ModulePlugin).version
+                        plugin.version
                     }.distinct().sorted()
                     val versionCell = when {
                         versions.isEmpty() -> "-"
