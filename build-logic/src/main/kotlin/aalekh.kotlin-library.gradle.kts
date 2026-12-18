@@ -1,6 +1,8 @@
 import io.gitlab.arturbosch.detekt.Detekt
 import io.gitlab.arturbosch.detekt.DetektCreateBaselineTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     kotlin("jvm")
@@ -13,10 +15,35 @@ java {
 }
 
 
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_11)
         freeCompilerArgs.add("-Xjdk-release=11")
+    }
+}
+
+// Published code runs inside the consumer's Gradle, on the Kotlin standard library that Gradle
+// embeds: 2.2.0 in Gradle 9.0, the oldest release Aalekh supports. Gradle 9.4 and later also warn
+// about any build-script dependency whose Kotlin metadata is newer than their embedded compiler
+// reads (its own version plus one). So the main compilation targets that floor instead of the
+// compiler's own version: language 2.3 writes metadata every Gradle 9.x reads, API 2.2 rejects
+// stdlib calls Gradle 9.0 cannot serve, and the published POMs ask for no newer stdlib than that.
+// Raising any of these raises the oldest Gradle Aalekh supports. Tests are never published, so
+// they compile unpinned.
+private val floorLanguageVersion = KotlinVersion.KOTLIN_2_3
+private val floorApiVersion = KotlinVersion.KOTLIN_2_2
+private val floorStdlibVersion = "2.2.0"
+
+kotlin {
+    coreLibrariesVersion = floorStdlibVersion
+}
+
+tasks.named<KotlinCompile>("compileKotlin") {
+    compilerOptions {
+        languageVersion.set(floorLanguageVersion)
+        apiVersion.set(floorApiVersion)
+        // The compiler flags API 2.2 as deprecated on every module; the floor is deliberate.
+        freeCompilerArgs.add("-Xsuppress-version-warnings")
     }
 }
 
@@ -34,8 +61,8 @@ tasks.withType<Test>().configureEach {
 
 // Static analysis. Each module keeps its own detekt-baseline.xml so newly
 // introduced issues fail the build while pre-existing ones stay grandfathered.
-// Detekt ships with a Kotlin compiler embedded in 1.9.x; for Kotlin 2.x source
-// the non-type-resolution rules still work cleanly.
+// Detekt 1.23.8 embeds the Kotlin 2.0.21 compiler; for newer Kotlin source the
+// non-type-resolution rules still work cleanly.
 detekt {
     buildUponDefaultConfig = true
     allRules = false
