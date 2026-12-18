@@ -98,7 +98,7 @@ public class RuleEngine(
     }
 
     /**
-     * Summarises the active rule set, one entry per distinct rule [id], for the report's Rules
+     * Summarises the active rule set, one entry per distinct [ArchRule.id], for the report's Rules
      * panel. Several instances can share an id (e.g. multiple `forbid { }` predicates); they are
      * folded into one row whose severity is the strictest across the group (ERROR outranks WARNING
      * outranks INFO - the lowest [Severity] ordinal) and whose [AppliedRule.violationCount] is the

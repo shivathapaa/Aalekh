@@ -30,7 +30,8 @@ public object GraphAnalyzer {
      * Throws [IllegalStateException] if the graph contains cycles.
      * Uses Kahn's algorithm (BFS-based) for deterministic ordering.
      *
-     * Only **main** (non-test) edges are considered - consistent with [fanIn]/[fanOut].
+     * Only **main** (non-test) edges are considered - consistent with
+     * [ModuleDependencyGraph.fanIn]/[ModuleDependencyGraph.fanOut].
      */
     public fun topologicalOrder(graph: ModuleDependencyGraph): List<ModuleNode> {
         val inDegree = graph.modules.associate { it.path to graph.fanIn(it.path) }.toMutableMap()

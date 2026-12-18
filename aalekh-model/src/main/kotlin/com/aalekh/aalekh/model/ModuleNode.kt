@@ -25,8 +25,8 @@ import kotlinx.serialization.Serializable
  *   e.g. `"feature/login/ui/build.gradle.kts"`. Used in violation messages so developers
  *   know exactly which file to edit. Null when the path could not be resolved.
  * @param healthScore Architecture health score in [0, 100]. Computed by
- *   [HealthScoreCalculator] during extraction. Higher is healthier. Null for nodes
- *   deserialized from graph files produced by older plugin versions.
+ *   `HealthScoreCalculator` (in `aalekh-analysis`) during extraction. Higher is healthier.
+ *   Null for nodes deserialized from graph files produced by older plugin versions.
  */
 @Serializable
 public data class ModuleNode(

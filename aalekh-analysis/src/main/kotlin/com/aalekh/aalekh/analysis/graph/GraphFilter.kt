@@ -9,7 +9,7 @@ import com.aalekh.aalekh.model.ModuleDependencyGraph
  *
  * Two independent selectors, applied in order:
  * 1. **focus** - if any focus glob is given, start from the modules that match and grow outward by up
- *    to [neighborDepth] hops along dependency edges *in either direction* (dependencies and
+ *    to `neighborDepth` hops along dependency edges *in either direction* (dependencies and
  *    dependents), so the focused modules keep their immediate context. An empty focus list keeps
  *    every module.
  * 2. **exclude** - then drop any surviving module matching an exclude glob (e.g. `:test:**`).
