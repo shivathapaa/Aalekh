@@ -128,3 +128,85 @@ jobs:
             echo "::error::Second build did not reuse the configuration cache entry"
             exit 1
           fi
+
+  gradle-floor:
+    name: Consumer on Gradle ${{ matrix.gradle }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 9.0.0 is the oldest Gradle the README supports and embeds Kotlin 2.2.0, the stdlib the
+        # plugin runs on there. 9.4.0 is the first release that warns about script-classpath jars
+        # whose Kotlin metadata is newer than its embedded compiler can read.
+        gradle: [ '9.0.0', '9.4.0' ]
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - name: Set up Gradle ${{ matrix.gradle }}
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: ${{ matrix.gradle }}
+
+      - name: Publish the plugin to Maven Local
+        run: ./gradlew publishToMavenLocal --no-configuration-cache
+
+      - name: Read Aalekh version
+        id: version
+        run: |
+          VERSION=$(grep 'plugin-version' gradle/libs.versions.toml | sed 's/.*= *"\(.*\)"/\1/')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Generate a consumer project
+        env:
+          AALEKH_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p consumer/lib consumer/app
+          cat > consumer/settings.gradle.kts <<EOF
+          pluginManagement {
+              repositories {
+                  mavenLocal()
+                  gradlePluginPortal()
+                  mavenCentral()
+              }
+          }
+          plugins {
+              id("io.github.shivathapaa.aalekh") version "$AALEKH_VERSION"
+          }
+          rootProject.name = "aalekh-floor-consumer"
+          include(":lib", ":app")
+          EOF
+          # The aalekh { } block makes the Kotlin DSL compile against Aalekh's own types, which is
+          # where an incompatible Kotlin metadata version would surface.
+          cat > consumer/build.gradle.kts <<'EOF'
+          aalekh {
+              openBrowserAfterReport.set(false)
+              layers {
+                  layer("core") { modules(":lib") }
+                  layer("app") {
+                      modules(":app")
+                      canOnlyDependOn("core")
+                  }
+              }
+          }
+          EOF
+          echo 'plugins { `java-library` }' > consumer/lib/build.gradle.kts
+          printf '%s\n' 'plugins { java }' 'dependencies { implementation(project(":lib")) }' > consumer/app/build.gradle.kts
+
+      - name: Run Aalekh on Gradle ${{ matrix.gradle }}
+        working-directory: consumer
+        run: |
+          status=0
+          gradle aalekhExtract aalekhReport aalekhCheck --warning-mode=fail --stacktrace > aalekh.log 2>&1 || status=$?
+          cat aalekh.log
+          if grep -q "incompatible Kotlin dependencies" aalekh.log; then
+            echo "::error::Gradle ${{ matrix.gradle }} reports Aalekh's Kotlin metadata as incompatible"
+            exit 1
+          fi
+          exit $status
