@@ -14,7 +14,7 @@ configurations["functionalTestImplementation"]
 configurations["functionalTestRuntimeOnly"]
     .extendsFrom(configurations["testRuntimeOnly"])
 
-val functionalTest by tasks.registering(Test::class) {
+val functionalTest = tasks.register<Test>("functionalTest") {
     group = "verification"
     description = "Runs functional (GradleRunner) tests."
     testClassesDirs = functionalTestSourceSet.output.classesDirs

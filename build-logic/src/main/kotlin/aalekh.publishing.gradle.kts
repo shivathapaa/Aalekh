@@ -2,7 +2,7 @@ plugins {
     id("com.gradle.plugin-publish")
 }
 
-val pluginVersion: String by rootProject.extra
+val pluginVersion = rootProject.extra["pluginVersion"] as String
 
 group = "io.github.shivathapaa"
 version = pluginVersion

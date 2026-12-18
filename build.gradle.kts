@@ -4,8 +4,8 @@ plugins {
     alias(libs.plugins.dokka) apply false
 }
 
-val pluginVersion: String by extra(libs.versions.plugin.version.get())
-val pluginArtId: String by extra("io.github.shivathapaa")
+extra["pluginVersion"] = libs.versions.plugin.version.get()
+extra["pluginArtId"] = "io.github.shivathapaa"
 
 // Dokka multi-module aggregation. The root project is the aggregator: it applies Dokka and pulls
 // each documented module in through the `dokka` configuration, producing one combined HTML site at

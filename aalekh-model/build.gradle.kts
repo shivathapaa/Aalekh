@@ -12,8 +12,8 @@ dependencies {
     testRuntimeOnly(libs.bundles.testing.unit.runtime)
 }
 
-val pluginVersion: String by rootProject.extra
-val pluginArtId: String by rootProject.extra
+val pluginVersion = rootProject.extra["pluginVersion"] as String
+val pluginArtId = rootProject.extra["pluginArtId"] as String
 
 group = pluginArtId
 version = pluginVersion

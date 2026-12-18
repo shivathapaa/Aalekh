@@ -2,7 +2,7 @@ plugins {
     id("com.vanniktech.maven.publish")
 }
 
-val pluginVersion: String by rootProject.extra
+val pluginVersion = rootProject.extra["pluginVersion"] as String
 
 mavenPublishing {
     coordinates(

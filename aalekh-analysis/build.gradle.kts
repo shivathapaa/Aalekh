@@ -5,8 +5,8 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val pluginVersion: String by rootProject.extra
-val pluginArtId: String by rootProject.extra
+val pluginVersion = rootProject.extra["pluginVersion"] as String
+val pluginArtId = rootProject.extra["pluginArtId"] as String
 
 group = pluginArtId
 version = pluginVersion
